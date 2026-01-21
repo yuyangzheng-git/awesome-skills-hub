@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-skills-hub"
+version = "1.0.0"
+description = "A universal skill manager for AI coding assistants like Claude Code, CodeBuddy, and OpenCode"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Claude Skills Hub Community"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+keywords = [
+    "claude",
+    "ai",
+    "coding",
+    "skills",
+    "productivity",
+    "cli",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "pyyaml>=6.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+]
+
+[project.scripts]
+skills-hub = "skills_hub:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/claude-skills-hub"
+Repository = "https://github.com/yourusername/claude-skills-hub.git"
+Issues = "https://github.com/yourusername/claude-skills-hub/issues"
+
+[tool.setuptools.packages.find]
+include = ["claude_skills_hub*"]
