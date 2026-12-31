@@ -100,10 +100,15 @@ class TestPlatformConfigs:
                 assert field in config, f"Platform {platform} missing {field}"
 
     def test_platform_names_are_valid(self):
-        """Test platform names are meaningful."""
-        for platform, config in PLATFORM_CONFIGS.items():
-            assert len(config["name"]) > 0
-            assert "Claude" in config["name"] or "Code" in config["name"] or "Gemini" in config["name"]
+        """Check the display name for each supported platform."""
+        expected = {
+            "claude-code": "Claude Code",
+            "codebuddy": "CodeBuddy",
+            "opencode": "OpenCode",
+            "gemini-cli": "Gemini CLI",
+            "cursor": "Cursor",
+        }
+        assert {key: config["name"] for key, config in PLATFORM_CONFIGS.items()} == expected
 
 
 class TestSkillCatalog:
